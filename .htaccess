@@ -1,0 +1,18 @@
+# VoteReach NG
+# Security & Rewrites
+# Last Updated: 2026-03-09
+
+Options -Indexes
+RewriteEngine On
+
+# Selective folder protection (Allow setup for now)
+RewriteRule ^(includes|data|assets/.*\.php$|api/.*\.php$) - [F,L]
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://api.openai.com https://api.x.ai https://api-inference.huggingface.co;"
+</IfModule>
